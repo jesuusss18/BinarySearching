@@ -34,8 +34,13 @@ def linear_search(data, target):
         linear_search([5, 2, 8, 1, 9], 7) returns -1
     """
     # TODO: Implement linear search that loops through each element and returns its index if found and -1 if not found.
-    
-    pass # Delete pass and write your code here
+    #Loop through the elements in the list
+    for i in range(len(data)):
+        #If they match return its index
+        if data[i] == target:
+            return i
+        #Not found
+    return -1
 
 
 # ============================================================================
@@ -66,8 +71,20 @@ def binary_search_iterative(data, target):
         binary_search_iterative([1, 2, 5, 8, 9], 7) returns -1
     """
     # TODO: Implement iterative binary search that uses iteration to find the target. Return the index if found and -1 if not found.
-    
-    pass # Delete pass and write your code here
+    #Set search space
+    left = 0
+    right = len(data) - 1
+    #Search while space exists to search
+    while left <= right:
+        mid = (left + right) // 2
+
+        if data[mid] == target:       #Target Found
+            return mid
+        elif data[mid] < target:      #Target on the right half
+            left = mid + 1
+        else:
+            right = mid - 1           #Target on the left half
+    return -1 
 
 
 # ============================================================================
@@ -97,15 +114,36 @@ def binary_search_recursive(data, target, left=None, right=None):
         binary_search_recursive([1, 2, 5, 8, 9], 8) returns 3
     """
     # Handle default parameters on first call
+
+    
+    # TODO: Implement recursive binary search that uses recursion to find the target. Return the index if found and -1 if not found. Note that default parameters are already handled above.
+    
+    #Base case - Set Right and Left
     if left is None:
         left = 0
     if right is None:
         right = len(data) - 1
     
-    # TODO: Implement recursive binary search that uses recursion to find the target. Return the index if found and -1 if not found. Note that default parameters are already handled above.
+    #Base Case - empty
+    if left > right:
+        return -1
+    
+    mid = (left + right) // 2
+
+    #Base Case - Target Found
+
+    if data[mid] == target:
+        return mid
+    
+    #Recursive case
+
+    if data[mid] < target :
+        return binary_search_recursive(data, target, mid + 1, right)
+    else:
+        return binary_search_recursive(data, target,left,mid - 1)
+
 
     
-    pass # Delete pass and write your code here
 
 
 # ============================================================================
@@ -283,8 +321,8 @@ if __name__ == "__main__":
     
     # Uncomment these as you complete each part:
     
-    # test_search_correctness()
-    # benchmark_all_datasets()
-    # analyze_preprocessing_costs()
+    test_search_correctness()
+    benchmark_all_datasets()
+    analyze_preprocessing_costs()
     
     print("\n⚠ Uncomment the test functions in the main block to run benchmarks!")
